@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_loan_receipt_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <h2>Bordereau d'emprunt <span t-field="loan.name"/></h2>
+                <p>Bibliothèque numérique de l'ESMT</p>
+                <table class="table table-sm o_esmt_library_receipt">
+                    <tbody>
+                        <tr><th>Usager</th><td><span t-field="loan.member_id.name"/> (<span t-field="loan.member_id.card_number"/>)</td></tr>
+                        <tr><th>Catégorie</th><td><span t-field="loan.member_id.category_id.name"/></td></tr>
+                        <tr><th>Ressource</th><td><span t-field="loan.resource_id.name"/></td></tr>
+                        <tr><th>Cote</th><td><span t-field="loan.resource_id.code"/></td></tr>
+                        <tr><th>Auteurs</th><td><span t-field="loan.resource_id.author_names"/></td></tr>
+                        <tr><th>Début</th><td><span t-field="loan.date_start"/></td></tr>
+                        <tr><th>Échéance</th><td><span t-field="loan.date_due"/></td></tr>
+                        <tr><th>État</th><td><span t-field="loan.state"/></td></tr>
+                    </tbody>
+                </table>
+                <p>L'accès à la ressource est automatiquement révoqué à l'échéance.
+                   La reproduction et la diffusion du document sont interdites.</p>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_loan_receipt">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="loan">
+                <t t-call="esmt_library.report_loan_receipt_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

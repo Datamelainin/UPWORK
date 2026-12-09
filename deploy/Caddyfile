@@ -1,0 +1,13 @@
+# Caddy gets a free HTTPS certificate (Let's Encrypt) for $DOMAIN by itself.
+{$DOMAIN} {
+	encode zstd gzip
+
+	# Live updates (chatter, notifications) go to the Odoo websocket port.
+	handle /websocket* {
+		reverse_proxy odoo:8072
+	}
+
+	handle {
+		reverse_proxy odoo:8069
+	}
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="esmt_library_member_category_view_list" model="ir.ui.view">
+        <field name="name">esmt.library.member.category.list</field>
+        <field name="model">esmt.library.member.category</field>
+        <field name="arch" type="xml">
+            <list string="Catégories d'usagers" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="max_loans"/>
+                <field name="loan_duration"/>
+                <field name="max_reservations"/>
+                <field name="can_download"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="esmt_library_member_category_action" model="ir.actions.act_window">
+        <field name="name">Catégories d'usagers</field>
+        <field name="res_model">esmt.library.member.category</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

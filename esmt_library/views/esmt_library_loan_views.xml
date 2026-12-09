@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="esmt_library_loan_view_list" model="ir.ui.view">
+        <field name="name">esmt.library.loan.list</field>
+        <field name="model">esmt.library.loan</field>
+        <field name="arch" type="xml">
+            <list string="Emprunts" decoration-danger="is_overdue" decoration-muted="state in ('returned', 'cancelled', 'expired')" sample="1">
+                <field name="name"/>
+                <field name="member_id"/>
+                <field name="resource_id"/>
+                <field name="date_start"/>
+                <field name="date_due"/>
+                <field name="date_return" optional="hide"/>
+                <field name="extension_count" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-success="state == 'ongoing'"
+                       decoration-warning="state == 'expired'"/>
+                <field name="is_overdue" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="esmt_library_loan_view_form" model="ir.ui.view">
+        <field name="name">esmt.library.loan.form</field>
+        <field name="model">esmt.library.loan</field>
+        <field name="arch" type="xml">
+            <form string="Emprunt">
+                <header>
+                    <button name="action_confirm" type="object" string="Activer l'emprunt" class="btn-primary"
+                            invisible="state != 'draft'" groups="esmt_library.group_library_librarian"/>
+                    <button name="action_return" type="object" string="Restituer"
+                            invisible="state != 'ongoing'" groups="esmt_library.group_library_librarian"/>
+                    <button name="%(esmt_library_loan_extend_action)d" type="action" string="Prolonger"
+                            invisible="state != 'ongoing'" groups="esmt_library.group_library_librarian"/>
+                    <button name="action_cancel" type="object" string="Annuler"
+                            invisible="state not in ('draft', 'ongoing')" groups="esmt_library.group_library_librarian"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,ongoing,returned"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="En retard" bg_color="text-bg-danger" invisible="not is_overdue"/>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="member_id" readonly="state != 'draft'"/>
+                            <field name="resource_id" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="date_start" readonly="state != 'draft'"/>
+                            <field name="date_due" readonly="state not in ('draft',)"/>
+                            <field name="date_return" invisible="not date_return"/>
+                            <field name="extension_count" invisible="not extension_count"/>
+                            <field name="is_overdue" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="esmt_library_loan_view_calendar" model="ir.ui.view">
+        <field name="name">esmt.library.loan.calendar</field>
+        <field name="model">esmt.library.loan</field>
+        <field name="arch" type="xml">
+            <calendar string="Échéances" date_start="date_start" date_stop="date_due" color="state" mode="month" quick_create="0">
+                <field name="member_id"/>
+                <field name="resource_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="esmt_library_loan_view_search" model="ir.ui.view">
+        <field name="name">esmt.library.loan.search</field>
+        <field name="model">esmt.library.loan</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="member_id"/>
+                <field name="resource_id"/>
+                <filter string="En cours" name="ongoing" domain="[('state', '=', 'ongoing')]"/>
+                <filter string="En retard" name="overdue"
+                        domain="[('state', '=', 'ongoing'), ('date_due', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Clos" name="closed" domain="[('state', 'in', ('returned', 'expired', 'cancelled'))]"/>
+                <separator/>
+                <filter string="Date de début" name="filter_date_start" date="date_start"/>
+                <group>
+                    <filter string="État" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Usager" name="group_member" context="{'group_by': 'member_id'}"/>
+                    <filter string="Ressource" name="group_resource" context="{'group_by': 'resource_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="esmt_library_loan_action" model="ir.actions.act_window">
+        <field name="name">Emprunts</field>
+        <field name="res_model">esmt.library.loan</field>
+        <field name="view_mode">list,form,calendar</field>
+        <field name="context">{'search_default_ongoing': 1}</field>
+    </record>
+
+    <!-- Espace lecteur : les règles d'accès limitent déjà la liste à ses emprunts -->
+    <record id="esmt_library_loan_action_my" model="ir.actions.act_window">
+        <field name="name">Mes emprunts</field>
+        <field name="res_model">esmt.library.loan</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('member_id.user_id', '=', uid)]</field>
+    </record>
+</odoo>

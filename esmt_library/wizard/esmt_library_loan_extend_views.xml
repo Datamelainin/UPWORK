@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="esmt_library_loan_extend_view_form" model="ir.ui.view">
+        <field name="name">esmt.library.loan.extend.form</field>
+        <field name="model">esmt.library.loan.extend</field>
+        <field name="arch" type="xml">
+            <form string="Prolonger des emprunts">
+                <group>
+                    <field name="loan_ids" widget="many2many_tags"/>
+                    <field name="days"/>
+                    <field name="reason"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Prolonger" class="btn-primary" data-hotkey="q"/>
+                    <button string="Annuler" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- binding_model_id : l'action apparaît dans le menu "Actions" de la liste des emprunts -->
+    <record id="esmt_library_loan_extend_action" model="ir.actions.act_window">
+        <field name="name">Prolonger les emprunts</field>
+        <field name="res_model">esmt.library.loan.extend</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_esmt_library_loan"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('group_library_librarian'))]"/>
+    </record>
+</odoo>

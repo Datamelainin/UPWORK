@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Héritage de vue : on ajoute un bouton et une case à cocher
+         dans la fiche contact native, ancrés sur des noms stables. -->
+    <record id="view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.esmt.library</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_library_resources" type="object" class="oe_stat_button" icon="fa-book"
+                        invisible="not is_library_publisher" groups="esmt_library.group_library_reader">
+                    <field name="library_resource_count" widget="statinfo" string="Publications"/>
+                </button>
+            </div>
+            <field name="category_id" position="after">
+                <field name="is_library_publisher" groups="esmt_library.group_library_librarian"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="res_partner_action_library_publisher" model="ir.actions.act_window">
+        <field name="name">Éditeurs</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('is_library_publisher', '=', True)]</field>
+        <field name="context">{'default_is_library_publisher': True, 'default_is_company': True}</field>
+    </record>
+</odoo>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="esmt_library_access_log_view_list" model="ir.ui.view">
+        <field name="name">esmt.library.access.log.list</field>
+        <field name="model">esmt.library.access.log</field>
+        <field name="arch" type="xml">
+            <list string="Journal des accès" create="0" edit="0">
+                <field name="access_date"/>
+                <field name="access_type" widget="badge"/>
+                <field name="resource_id"/>
+                <field name="file_id" optional="hide"/>
+                <field name="member_id"/>
+                <field name="member_category_id" optional="show"/>
+                <field name="ip_address" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="esmt_library_access_log_view_pivot" model="ir.ui.view">
+        <field name="name">esmt.library.access.log.pivot</field>
+        <field name="model">esmt.library.access.log</field>
+        <field name="arch" type="xml">
+            <pivot string="Accès">
+                <field name="category_id" type="row"/>
+                <field name="access_type" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="esmt_library_access_log_view_graph" model="ir.ui.view">
+        <field name="name">esmt.library.access.log.graph</field>
+        <field name="model">esmt.library.access.log</field>
+        <field name="arch" type="xml">
+            <graph string="Accès" type="line">
+                <field name="access_date" interval="day"/>
+                <field name="access_type"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="esmt_library_access_log_view_search" model="ir.ui.view">
+        <field name="name">esmt.library.access.log.search</field>
+        <field name="model">esmt.library.access.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="resource_id"/>
+                <field name="member_id"/>
+                <filter string="Consultations" name="views" domain="[('access_type', '=', 'view')]"/>
+                <filter string="Téléchargements" name="downloads" domain="[('access_type', '=', 'download')]"/>
+                <separator/>
+                <filter string="Date" name="filter_access_date" date="access_date"/>
+                <group>
+                    <filter string="Ressource" name="group_resource" context="{'group_by': 'resource_id'}"/>
+                    <filter string="Catégorie d'usager" name="group_member_category" context="{'group_by': 'member_category_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="esmt_library_access_log_action" model="ir.actions.act_window">
+        <field name="name">Journal des accès</field>
+        <field name="res_model">esmt.library.access.log</field>
+        <field name="view_mode">list,pivot,graph</field>
+    </record>
+</odoo>

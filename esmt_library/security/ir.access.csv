@@ -1,0 +1,28 @@
+id,name,model_id,group_id/id,operation,domain
+access_category_reader,category reader,esmt.library.category,group_library_reader,r,
+access_category_librarian,category librarian,esmt.library.category,group_library_librarian,crud,
+access_discipline_reader,discipline reader,esmt.library.discipline,group_library_reader,r,
+access_discipline_librarian,discipline librarian,esmt.library.discipline,group_library_librarian,crud,
+access_tag_reader,tag reader,esmt.library.tag,group_library_reader,r,
+access_tag_librarian,tag librarian,esmt.library.tag,group_library_librarian,crud,
+access_author_reader,author reader,esmt.library.author,group_library_reader,r,
+access_author_librarian,author librarian,esmt.library.author,group_library_librarian,crud,
+access_contribution_reader,contribution reader,esmt.library.contribution,group_library_reader,r,
+access_contribution_librarian,contribution librarian,esmt.library.contribution,group_library_librarian,crud,
+access_member_category_reader,member category reader,esmt.library.member.category,group_library_reader,r,
+access_member_category_manager,member category manager,esmt.library.member.category,group_library_manager,crud,
+access_member_reader_own,member reader: own card,esmt.library.member,group_library_reader,r,"[('user_id', '=', user.id)]"
+access_member_librarian,member librarian,esmt.library.member,group_library_librarian,crud,
+access_resource_reader,resource reader: published and allowed,esmt.library.resource,group_library_reader,r,"[('state', '=', 'published'), ('access_level', '!=', 'confidential'), '|', ('allowed_member_category_ids', '=', False), ('allowed_member_category_ids.member_ids.user_id', '=', user.id)]"
+access_resource_librarian,resource librarian,esmt.library.resource,group_library_librarian,crud,
+access_file_reader,file reader: files of published resources,esmt.library.file,group_library_reader,r,"[('resource_id.state', '=', 'published'), ('resource_id.access_level', '!=', 'confidential')]"
+access_file_librarian,file librarian,esmt.library.file,group_library_librarian,crud,
+access_loan_reader_own,loan reader: own loans,esmt.library.loan,group_library_reader,r,"[('member_id.user_id', '=', user.id)]"
+access_loan_librarian,loan librarian,esmt.library.loan,group_library_librarian,crud,
+access_reservation_reader_own,reservation reader: own reservations,esmt.library.reservation,group_library_reader,cr,"[('member_id.user_id', '=', user.id)]"
+access_reservation_librarian,reservation librarian,esmt.library.reservation,group_library_librarian,crud,
+access_access_log_librarian,access log librarian,esmt.library.access.log,group_library_librarian,r,
+access_access_log_manager,access log manager,esmt.library.access.log,group_library_manager,rd,
+access_activity_report_librarian,activity report librarian,esmt.library.activity.report,group_library_librarian,r,
+access_loan_extend_librarian,loan extend wizard librarian,esmt.library.loan.extend,group_library_librarian,crud,
+access_partner_librarian,publisher management by librarians,res.partner,group_library_librarian,cru,"[('is_library_publisher', '=', True)]"

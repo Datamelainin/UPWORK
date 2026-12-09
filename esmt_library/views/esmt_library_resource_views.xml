@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ===================== Vue liste ===================== -->
+    <record id="esmt_library_resource_view_list" model="ir.ui.view">
+        <field name="name">esmt.library.resource.list</field>
+        <field name="model">esmt.library.resource</field>
+        <field name="arch" type="xml">
+            <list string="Ressources" decoration-muted="state == 'draft'" sample="1">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="author_names"/>
+                <field name="resource_type"/>
+                <field name="category_id" optional="show"/>
+                <field name="publication_year" options="{'enable_formatting': false}"/>
+                <field name="access_level" widget="badge"
+                       decoration-success="access_level == 'open'"
+                       decoration-info="access_level == 'consult'"
+                       decoration-warning="access_level == 'restricted'"
+                       decoration-danger="access_level == 'confidential'"/>
+                <field name="view_count" optional="hide"/>
+                <field name="download_count" optional="hide"/>
+                <field name="state" widget="badge" optional="show" groups="esmt_library.group_library_librarian"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ===================== Vue kanban ===================== -->
+    <record id="esmt_library_resource_view_kanban" model="ir.ui.view">
+        <field name="name">esmt.library.resource.kanban</field>
+        <field name="model">esmt.library.resource</field>
+        <field name="arch" type="xml">
+            <kanban sample="1">
+                <field name="publication_year"/>
+                <templates>
+                    <t t-name="card" class="flex-row">
+                        <aside class="o_esmt_library_cover me-2">
+                            <field name="image_128" widget="image" options="{'img_class': 'object-fit-cover'}" alt="Couverture"/>
+                        </aside>
+                        <main>
+                            <field name="name" class="fw-bold fs-5"/>
+                            <field name="author_names" class="text-muted"/>
+                            <div>
+                                <field name="resource_type"/>
+                                <span t-if="record.publication_year.raw_value"> - <t t-out="record.publication_year.raw_value"/></span>
+                            </div>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <footer>
+                                <field name="access_level" widget="badge"
+                                       decoration-success="access_level == 'open'"
+                                       decoration-warning="access_level == 'restricted'"/>
+                                <span class="ms-auto text-muted small" t-if="record.access_level.raw_value == 'restricted'">
+                                    <field name="available_license_count"/> licence(s) libre(s)
+                                </span>
+                            </footer>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ===================== Vue formulaire ===================== -->
+    <record id="esmt_library_resource_view_form" model="ir.ui.view">
+        <field name="name">esmt.library.resource.form</field>
+        <field name="model">esmt.library.resource</field>
+        <field name="arch" type="xml">
+            <form string="Ressource">
+                <header>
+                    <button name="action_publish" type="object" string="Publier" class="btn-primary"
+                            invisible="state != 'draft'" groups="esmt_library.group_library_librarian"/>
+                    <button name="action_set_draft" type="object" string="Remettre en brouillon"
+                            invisible="state != 'published'" groups="esmt_library.group_library_librarian"/>
+                    <button name="action_borrow" type="object" string="Emprunter" class="btn-primary" icon="fa-book"
+                            invisible="state != 'published' or access_level != 'restricted' or available_license_count == 0"/>
+                    <button name="action_reserve" type="object" string="Réserver" icon="fa-clock-o"
+                            invisible="state != 'published' or access_level != 'restricted' or available_license_count &gt; 0"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,published"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_loans" type="object" class="oe_stat_button" icon="fa-exchange"
+                                groups="esmt_library.group_library_librarian">
+                            <field name="active_loan_count" widget="statinfo" string="Emprunts en cours"/>
+                        </button>
+                        <button name="action_view_access_logs" type="object" class="oe_stat_button" icon="fa-eye"
+                                groups="esmt_library.group_library_librarian">
+                            <field name="view_count" widget="statinfo" string="Consultations"/>
+                        </button>
+                        <button name="action_view_access_logs" type="object" class="oe_stat_button" icon="fa-download"
+                                groups="esmt_library.group_library_librarian">
+                            <field name="download_count" widget="statinfo" string="Téléchargements"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archivée" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
+                    <div class="oe_title">
+                        <field name="code" class="text-muted"/>
+                        <h1><field name="name" placeholder="Titre de la ressource"/></h1>
+                        <h4><field name="subtitle" placeholder="Sous-titre"/></h4>
+                    </div>
+                    <group>
+                        <group string="Description">
+                            <field name="resource_type"/>
+                            <field name="author_names"/>
+                            <field name="publisher_id" context="{'default_is_library_publisher': True, 'default_is_company': True}"
+                                   invisible="resource_type in ('thesis_master', 'thesis_phd')"/>
+                            <field name="publication_year" options="{'enable_formatting': false}"/>
+                            <field name="language"/>
+                            <field name="page_count"/>
+                        </group>
+                        <group string="Classement">
+                            <field name="category_id"/>
+                            <field name="discipline_ids" widget="many2many_tags"/>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="isbn" invisible="resource_type not in ('book', 'report')"/>
+                            <field name="issn" invisible="resource_type not in ('journal', 'article')"/>
+                            <field name="doi" invisible="resource_type not in ('article', 'thesis_phd')"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Soutenance" invisible="resource_type not in ('thesis_master', 'thesis_phd')">
+                            <field name="institution"/>
+                            <field name="defense_date"/>
+                        </group>
+                        <group string="Accès et diffusion">
+                            <field name="access_level"/>
+                            <field name="allowed_member_category_ids" widget="many2many_tags"
+                                   groups="esmt_library.group_library_librarian"/>
+                            <field name="license_count" invisible="access_level != 'restricted'"
+                                   groups="esmt_library.group_library_librarian"/>
+                            <field name="available_license_count" invisible="access_level != 'restricted'"/>
+                            <field name="waiting_reservation_count" invisible="access_level != 'restricted'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Résumé" name="abstract">
+                            <field name="abstract" placeholder="Résumé de la ressource..."/>
+                        </page>
+                        <page string="Auteurs et contributeurs" name="contributions">
+                            <field name="contribution_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="author_id"/>
+                                    <field name="role"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Fichiers numériques" name="files">
+                            <field name="file_ids">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="file_extension"/>
+                                    <field name="file_size"/>
+                                    <field name="version"/>
+                                    <field name="access_level" column_invisible="True"/>
+                                    <button name="action_open_view" type="object" string="Consulter" icon="fa-eye"/>
+                                    <button name="action_download" type="object" string="Télécharger" icon="fa-download"
+                                            invisible="access_level != 'open'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============ Vue recherche multicritère + panneau latéral ============ -->
+    <record id="esmt_library_resource_view_search" model="ir.ui.view">
+        <field name="name">esmt.library.resource.search</field>
+        <field name="model">esmt.library.resource</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher une ressource">
+                <field name="name" string="Titre ou résumé"
+                       filter_domain="['|', '|', ('name', 'ilike', self), ('subtitle', 'ilike', self), ('abstract', 'ilike', self)]"/>
+                <field name="contribution_ids" string="Auteur" filter_domain="[('contribution_ids.author_id.name', 'ilike', self)]"/>
+                <field name="tag_ids" string="Mot-clé"/>
+                <field name="code"/>
+                <field name="isbn"/>
+                <field name="publisher_id"/>
+                <field name="discipline_ids"/>
+                <field name="publication_year"/>
+                <separator/>
+                <filter string="Libre accès" name="open" domain="[('access_level', '=', 'open')]"/>
+                <filter string="Consultation seule" name="consult" domain="[('access_level', '=', 'consult')]"/>
+                <filter string="Accès restreint" name="restricted" domain="[('access_level', '=', 'restricted')]"/>
+                <separator/>
+                <filter string="Publiées" name="published" domain="[('state', '=', 'published')]"/>
+                <filter string="Brouillons" name="draft" domain="[('state', '=', 'draft')]"/>
+                <separator/>
+                <filter string="Mémoires et thèses" name="theses"
+                        domain="[('resource_type', 'in', ('thesis_master', 'thesis_phd'))]"/>
+                <filter string="Archivées" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Type" name="group_type" context="{'group_by': 'resource_type'}"/>
+                    <filter string="Catégorie" name="group_category" context="{'group_by': 'category_id'}"/>
+                    <filter string="Année" name="group_year" context="{'group_by': 'publication_year'}"/>
+                    <filter string="Niveau d'accès" name="group_access" context="{'group_by': 'access_level'}"/>
+                </group>
+                <searchpanel>
+                    <field name="category_id" icon="fa-folder" enable_counters="1"/>
+                    <field name="resource_type" icon="fa-book" select="multi" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <!-- ===================== Actions ===================== -->
+    <record id="esmt_library_resource_action" model="ir.actions.act_window">
+        <field name="name">Catalogue</field>
+        <field name="res_model">esmt.library.resource</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Cataloguer une première ressource</p>
+            <p>Livres, mémoires, thèses, rapports, revues, articles et supports pédagogiques.</p>
+        </field>
+    </record>
+</odoo>

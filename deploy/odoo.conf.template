@@ -1,0 +1,23 @@
+[options]
+; deploy.sh copies this file to odoo.conf and puts a random master password in it.
+addons_path = /mnt/extra-addons
+data_dir = /var/lib/odoo
+admin_passwd = __MASTER_PASSWORD__
+
+; One public database only, and the database manager page is turned off.
+db_name = demo
+dbfilter = ^demo$
+list_db = False
+
+; Behind Caddy (HTTPS). Odoo 20 listens on 127.0.0.1 by default, so Caddy
+; could not reach it: listen on the Docker network (no port is published).
+proxy_mode = True
+http_interface = 0.0.0.0
+http_port = 8069
+gevent_port = 8072
+
+; Enough for a small server (2 GB RAM).
+workers = 2
+max_cron_threads = 1
+limit_time_cpu = 120
+limit_time_real = 240

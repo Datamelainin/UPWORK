@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="esmt_library_member_view_list" model="ir.ui.view">
+        <field name="name">esmt.library.member.list</field>
+        <field name="model">esmt.library.member</field>
+        <field name="arch" type="xml">
+            <list string="Usagers" decoration-muted="not is_card_valid">
+                <field name="card_number"/>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="program" optional="show"/>
+                <field name="email" optional="hide"/>
+                <field name="date_expiry"/>
+                <field name="active_loan_count"/>
+                <field name="is_card_valid" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="esmt_library_member_view_kanban" model="ir.ui.view">
+        <field name="name">esmt.library.member.kanban</field>
+        <field name="model">esmt.library.member</field>
+        <field name="arch" type="xml">
+            <kanban sample="1">
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-5"/>
+                        <field name="card_number" class="text-muted"/>
+                        <field name="category_id"/>
+                        <footer>
+                            <span class="badge text-bg-info" t-if="record.active_loan_count.raw_value">
+                                <field name="active_loan_count"/> emprunt(s)
+                            </span>
+                            <field name="user_id" widget="many2one_avatar_user" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="esmt_library_member_view_form" model="ir.ui.view">
+        <field name="name">esmt.library.member.form</field>
+        <field name="model">esmt.library.member</field>
+        <field name="arch" type="xml">
+            <form string="Usager">
+                <sheet>
+                    <widget name="web_ribbon" title="Carte expirée" bg_color="text-bg-warning"
+                            invisible="is_card_valid or not id"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="ex. Aminata DIOP"/></h1>
+                        <field name="card_number" class="text-muted"/>
+                    </div>
+                    <group>
+                        <group string="Identification">
+                            <field name="registration_number"/>
+                            <field name="category_id"/>
+                            <field name="program"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group string="Coordonnées et validité">
+                            <field name="email" widget="email"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="date_expiry"/>
+                            <field name="is_card_valid"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Emprunts" name="loans">
+                            <field name="loan_ids" readonly="1">
+                                <list decoration-danger="is_overdue">
+                                    <field name="name"/>
+                                    <field name="resource_id"/>
+                                    <field name="date_start"/>
+                                    <field name="date_due"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="is_overdue" column_invisible="True"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Réservations" name="reservations">
+                            <field name="reservation_ids" readonly="1">
+                                <list>
+                                    <field name="resource_id"/>
+                                    <field name="date_request"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="esmt_library_member_view_search" model="ir.ui.view">
+        <field name="name">esmt.library.member.search</field>
+        <field name="model">esmt.library.member</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', '|', ('name', 'ilike', self), ('card_number', 'ilike', self), ('registration_number', 'ilike', self)]"/>
+                <field name="category_id"/>
+                <field name="program"/>
+                <filter string="Avec emprunt en cours" name="with_loan" domain="[('loan_ids.state', '=', 'ongoing')]"/>
+                <filter string="Archivés" name="inactive" domain="[('active', '=', False)]"/>
+                <filter string="Catégorie" name="group_category" context="{'group_by': 'category_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="esmt_library_member_action" model="ir.actions.act_window">
+        <field name="name">Usagers</field>
+        <field name="res_model">esmt.library.member</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Inscrire un premier usager</p>
+            <p>Étudiants, enseignants, chercheurs : chaque usager reçoit un numéro de carte automatique.</p>
+        </field>
+    </record>
+</odoo>

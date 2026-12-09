@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Données de démonstration : chargées uniquement si la base est créée avec les démos. -->
+<odoo>
+    <!-- Utilisateurs de démonstration -->
+    <record id="user_demo_student" model="res.users">
+        <field name="name">Aminata DIOP</field>
+        <field name="login">etudiant</field>
+        <field name="password">etudiant</field>
+        <field name="email">aminata.diop@esmt.sn</field>
+        <field name="group_ids" eval="[Command.set([ref('esmt_library.group_library_reader')])]"/>
+    </record>
+    <record id="user_demo_librarian" model="res.users">
+        <field name="name">Moussa NDIAYE</field>
+        <field name="login">bibliothecaire</field>
+        <field name="password">bibliothecaire</field>
+        <field name="email">moussa.ndiaye@esmt.sn</field>
+        <field name="group_ids" eval="[Command.set([ref('esmt_library.group_library_librarian')])]"/>
+    </record>
+
+    <!-- Éditeurs : de simples contacts marqués comme éditeurs -->
+    <record id="publisher_pud" model="res.partner">
+        <field name="name">Presses Universitaires de Dakar</field>
+        <field name="is_company" eval="True"/>
+        <field name="is_library_publisher" eval="True"/>
+        <field name="city">Dakar</field>
+        <field name="country_id" ref="base.sn"/>
+    </record>
+    <record id="publisher_esmt" model="res.partner">
+        <field name="name">Éditions ESMT</field>
+        <field name="is_company" eval="True"/>
+        <field name="is_library_publisher" eval="True"/>
+        <field name="city">Dakar</field>
+        <field name="country_id" ref="base.sn"/>
+    </record>
+
+    <!-- Auteurs -->
+    <record id="author_fall" model="esmt.library.author">
+        <field name="first_name">Ibrahima</field>
+        <field name="last_name">Fall</field>
+        <field name="institution">ESMT Dakar</field>
+    </record>
+    <record id="author_sarr" model="esmt.library.author">
+        <field name="first_name">Fatou</field>
+        <field name="last_name">Sarr</field>
+        <field name="institution">ESMT Dakar</field>
+    </record>
+    <record id="author_ba" model="esmt.library.author">
+        <field name="first_name">Ousmane</field>
+        <field name="last_name">Ba</field>
+        <field name="institution">ESMT Dakar</field>
+    </record>
+
+    <!-- Mots-clés -->
+    <record id="tag_odoo" model="esmt.library.tag"><field name="name">Odoo</field><field name="color">1</field></record>
+    <record id="tag_erp" model="esmt.library.tag"><field name="name">ERP</field><field name="color">2</field></record>
+    <record id="tag_5g" model="esmt.library.tag"><field name="name">5G</field><field name="color">3</field></record>
+    <record id="tag_security" model="esmt.library.tag"><field name="name">Sécurité</field><field name="color">4</field></record>
+
+    <!-- Usagers -->
+    <record id="member_student" model="esmt.library.member">
+        <field name="name">Aminata DIOP</field>
+        <field name="registration_number">ESMT-2025-0142</field>
+        <field name="category_id" ref="member_category_student"/>
+        <field name="user_id" ref="user_demo_student"/>
+        <field name="program">Licence Télécommunications et Réseaux</field>
+        <field name="email">aminata.diop@esmt.sn</field>
+        <field name="date_expiry" eval="(DateTime.today() + relativedelta(months=10)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="member_teacher" model="esmt.library.member">
+        <field name="name">Ibrahima FALL</field>
+        <field name="registration_number">ENS-0021</field>
+        <field name="category_id" ref="member_category_teacher"/>
+        <field name="program">Département Informatique</field>
+    </record>
+    <record id="member_external" model="esmt.library.member">
+        <field name="name">Cheikh SECK</field>
+        <field name="category_id" ref="member_category_external"/>
+        <field name="date_expiry" eval="(DateTime.today() + relativedelta(months=1)).strftime('%Y-%m-%d')"/>
+    </record>
+
+    <!-- Ressources -->
+    <record id="resource_odoo_book" model="esmt.library.resource">
+        <field name="name">Développement de modules Odoo 20</field>
+        <field name="subtitle">De l'analyse Merise à l'application</field>
+        <field name="resource_type">book</field>
+        <field name="category_id" ref="category_it_erp"/>
+        <field name="discipline_ids" eval="[Command.set([ref('discipline_computer_science')])]"/>
+        <field name="tag_ids" eval="[Command.set([ref('tag_odoo'), ref('tag_erp')])]"/>
+        <field name="publisher_id" ref="publisher_esmt"/>
+        <field name="publication_year">2026</field>
+        <field name="isbn">978-2-0000-0001-1</field>
+        <field name="page_count">320</field>
+        <field name="access_level">open</field>
+        <field name="abstract"><![CDATA[<p>Guide pratique de conception et de développement de modules Odoo 20.</p>]]></field>
+        <field name="contribution_ids" eval="[Command.create({'author_id': ref('author_fall'), 'role': 'author'})]"/>
+    </record>
+    <record id="file_odoo_book" model="esmt.library.file">
+        <field name="name">Texte intégral</field>
+        <field name="resource_id" ref="resource_odoo_book"/>
+        <field name="file_name">odoo20_developpement.pdf</field>
+        <field name="datas" type="bytes" file="esmt_library/static/demo/odoo20_developpement.pdf"/>
+    </record>
+
+    <record id="resource_5g_thesis" model="esmt.library.resource">
+        <field name="name">Déploiement de la 5G au Sénégal : enjeux et dimensionnement</field>
+        <field name="resource_type">thesis_master</field>
+        <field name="category_id" ref="category_telecom_mobile"/>
+        <field name="discipline_ids" eval="[Command.set([ref('discipline_telecom'), ref('discipline_networks')])]"/>
+        <field name="tag_ids" eval="[Command.set([ref('tag_5g')])]"/>
+        <field name="publication_year">2025</field>
+        <field name="institution">ESMT Dakar</field>
+        <field name="access_level">restricted</field>
+        <field name="license_count">1</field>
+        <field name="contribution_ids" eval="[
+            Command.create({'author_id': ref('author_ba'), 'role': 'author', 'sequence': 1}),
+            Command.create({'author_id': ref('author_sarr'), 'role': 'supervisor', 'sequence': 2}),
+        ]"/>
+    </record>
+    <record id="file_5g_thesis" model="esmt.library.file">
+        <field name="name">Mémoire</field>
+        <field name="resource_id" ref="resource_5g_thesis"/>
+        <field name="file_name">memoire_5g.pdf</field>
+        <field name="datas" type="bytes" file="esmt_library/static/demo/memoire_5g.pdf"/>
+    </record>
+
+    <record id="resource_security_course" model="esmt.library.resource">
+        <field name="name">Sécurité des réseaux</field>
+        <field name="subtitle">Support de cours Master 1</field>
+        <field name="resource_type">course</field>
+        <field name="category_id" ref="category_it_security"/>
+        <field name="discipline_ids" eval="[Command.set([ref('discipline_security')])]"/>
+        <field name="tag_ids" eval="[Command.set([ref('tag_security')])]"/>
+        <field name="publication_year">2026</field>
+        <field name="access_level">consult</field>
+        <field name="allowed_member_category_ids" eval="[Command.set([ref('member_category_student'), ref('member_category_teacher')])]"/>
+        <field name="contribution_ids" eval="[Command.create({'author_id': ref('author_sarr'), 'role': 'author'})]"/>
+    </record>
+    <record id="file_security_course" model="esmt.library.file">
+        <field name="name">Support de cours</field>
+        <field name="resource_id" ref="resource_security_course"/>
+        <field name="file_name">cours_securite.pdf</field>
+        <field name="datas" type="bytes" file="esmt_library/static/demo/cours_securite.pdf"/>
+    </record>
+
+    <record id="resource_draft_thesis" model="esmt.library.resource">
+        <field name="name">Architecture SDN pour les opérateurs ouest-africains</field>
+        <field name="resource_type">thesis_phd</field>
+        <field name="category_id" ref="category_telecom"/>
+        <field name="access_level">confidential</field>
+        <field name="contribution_ids" eval="[Command.create({'author_id': ref('author_ba'), 'role': 'author'})]"/>
+    </record>
+
+    <!-- Publication des ressources qui ont un fichier (appel de méthode) -->
+    <function model="esmt.library.resource" name="action_publish"
+              eval="[[ref('resource_odoo_book'), ref('resource_5g_thesis'), ref('resource_security_course')]]"/>
+
+    <!-- Un emprunt en cours : la seule licence du mémoire est prise -->
+    <record id="loan_teacher_5g" model="esmt.library.loan">
+        <field name="member_id" ref="member_teacher"/>
+        <field name="resource_id" ref="resource_5g_thesis"/>
+        <field name="date_start" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+    </record>
+    <function model="esmt.library.loan" name="action_confirm" eval="[[ref('loan_teacher_5g')]]"/>
+</odoo>

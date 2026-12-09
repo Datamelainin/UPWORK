@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="esmt_library_author_view_list" model="ir.ui.view">
+        <field name="name">esmt.library.author.list</field>
+        <field name="model">esmt.library.author</field>
+        <field name="arch" type="xml">
+            <list string="Auteurs">
+                <field name="name"/>
+                <field name="institution"/>
+                <field name="email"/>
+                <field name="orcid" optional="hide"/>
+                <field name="resource_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="esmt_library_author_view_form" model="ir.ui.view">
+        <field name="name">esmt.library.author.form</field>
+        <field name="model">esmt.library.author</field>
+        <field name="arch" type="xml">
+            <form string="Auteur">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_resources" type="object" class="oe_stat_button" icon="fa-book">
+                            <field name="resource_count" widget="statinfo" string="Ressources"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archivé" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1" placeholder="Nom complet"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="first_name"/>
+                            <field name="last_name"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="institution"/>
+                            <field name="email" widget="email"/>
+                            <field name="orcid"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Contributions" name="contributions">
+                            <field name="contribution_ids" readonly="1">
+                                <list>
+                                    <field name="resource_id"/>
+                                    <field name="role"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Biographie" name="biography">
+                            <field name="biography"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="esmt_library_author_view_search" model="ir.ui.view">
+        <field name="name">esmt.library.author.search</field>
+        <field name="model">esmt.library.author</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="institution"/>
+                <filter string="Archivés" name="inactive" domain="[('active', '=', False)]"/>
+                <filter string="Institution" name="group_institution" context="{'group_by': 'institution'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="esmt_library_author_action" model="ir.actions.act_window">
+        <field name="name">Auteurs et contributeurs</field>
+        <field name="res_model">esmt.library.author</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

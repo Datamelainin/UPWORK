@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="esmt_library_loan_report_receipt" model="ir.actions.report">
+        <field name="name">Bordereau d'emprunt</field>
+        <field name="model">esmt.library.loan</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">esmt_library.report_loan_receipt</field>
+        <field name="print_report_name">'Bordereau - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_esmt_library_loan"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

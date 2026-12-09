@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menu racine de l'application -->
+    <menuitem id="esmt_library_menu_root" name="Bibliothèque" web_icon="esmt_library,static/description/icon.png"
+              groups="group_library_reader" sequence="40"/>
+
+    <!-- Catalogue -->
+    <menuitem id="esmt_library_menu_catalog" name="Catalogue" parent="esmt_library_menu_root" sequence="10"/>
+    <menuitem id="esmt_library_menu_resource" name="Ressources" parent="esmt_library_menu_catalog"
+              action="esmt_library_resource_action" sequence="10"/>
+    <menuitem id="esmt_library_menu_author" name="Auteurs" parent="esmt_library_menu_catalog"
+              action="esmt_library_author_action" sequence="20"/>
+    <menuitem id="esmt_library_menu_publisher" name="Éditeurs" parent="esmt_library_menu_catalog"
+              action="res_partner_action_library_publisher" sequence="30" groups="group_library_librarian"/>
+    <menuitem id="esmt_library_menu_file" name="Fichiers numériques" parent="esmt_library_menu_catalog"
+              action="esmt_library_file_action" sequence="40" groups="group_library_librarian"/>
+
+    <!-- Espace personnel du lecteur -->
+    <menuitem id="esmt_library_menu_my" name="Mon espace" parent="esmt_library_menu_root" sequence="20"/>
+    <menuitem id="esmt_library_menu_my_loans" name="Mes emprunts" parent="esmt_library_menu_my"
+              action="esmt_library_loan_action_my" sequence="10"/>
+    <menuitem id="esmt_library_menu_my_reservations" name="Mes réservations" parent="esmt_library_menu_my"
+              action="esmt_library_reservation_action_my" sequence="20"/>
+
+    <!-- Circulation (personnel) -->
+    <menuitem id="esmt_library_menu_circulation" name="Circulation" parent="esmt_library_menu_root"
+              sequence="30" groups="group_library_librarian"/>
+    <menuitem id="esmt_library_menu_loan" name="Emprunts" parent="esmt_library_menu_circulation"
+              action="esmt_library_loan_action" sequence="10"/>
+    <menuitem id="esmt_library_menu_reservation" name="Réservations" parent="esmt_library_menu_circulation"
+              action="esmt_library_reservation_action" sequence="20"/>
+    <menuitem id="esmt_library_menu_member" name="Usagers" parent="esmt_library_menu_circulation"
+              action="esmt_library_member_action" sequence="30"/>
+
+    <!-- Rapports -->
+    <menuitem id="esmt_library_menu_reporting" name="Rapports" parent="esmt_library_menu_root"
+              sequence="40" groups="group_library_librarian"/>
+    <menuitem id="esmt_library_menu_dashboard" name="Tableau de bord" parent="esmt_library_menu_reporting"
+              action="esmt_library_activity_report_action" sequence="10"/>
+    <menuitem id="esmt_library_menu_access_log" name="Journal des accès" parent="esmt_library_menu_reporting"
+              action="esmt_library_access_log_action" sequence="20"/>
+
+    <!-- Configuration -->
+    <menuitem id="esmt_library_menu_config" name="Configuration" parent="esmt_library_menu_root"
+              sequence="90" groups="group_library_librarian"/>
+    <menuitem id="esmt_library_menu_category" name="Catégories documentaires" parent="esmt_library_menu_config"
+              action="esmt_library_category_action" sequence="10"/>
+    <menuitem id="esmt_library_menu_discipline" name="Disciplines" parent="esmt_library_menu_config"
+              action="esmt_library_discipline_action" sequence="20"/>
+    <menuitem id="esmt_library_menu_tag" name="Mots-clés" parent="esmt_library_menu_config"
+              action="esmt_library_tag_action" sequence="30"/>
+    <menuitem id="esmt_library_menu_member_category" name="Catégories d'usagers" parent="esmt_library_menu_config"
+              action="esmt_library_member_category_action" sequence="40" groups="group_library_manager"/>
+</odoo>

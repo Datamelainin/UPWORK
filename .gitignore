@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.claude/
+
+# Created on the server by deploy.sh: they hold passwords, never commit them
+deploy/.env
+deploy/odoo.conf
+deploy/*.log

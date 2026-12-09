@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Données initiales : chargées à l'installation, non écrasées lors des mises à jour
+     (noupdate="1"), pour préserver les modifications faites par l'établissement. -->
+<odoo noupdate="1">
+
+    <!-- Séquences de numérotation -->
+    <record id="seq_esmt_library_resource" model="ir.sequence">
+        <field name="name">Cote des ressources</field>
+        <field name="code">esmt.library.resource</field>
+        <field name="prefix">ESMT-%(year)s-</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_esmt_library_loan" model="ir.sequence">
+        <field name="name">Emprunts</field>
+        <field name="code">esmt.library.loan</field>
+        <field name="prefix">EMP/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_esmt_library_member" model="ir.sequence">
+        <field name="name">Cartes d'usager</field>
+        <field name="code">esmt.library.member</field>
+        <field name="prefix">CARTE-</field>
+        <field name="padding">6</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Paramètres de la politique documentaire (Odoo 20 : setters typés) -->
+    <function model="ir.config_parameter" name="set_str"
+              eval="('esmt_library.allowed_extensions', 'pdf,epub,docx,pptx,xlsx,odt,mp4,mp3,zip')"/>
+    <function model="ir.config_parameter" name="set_int" eval="('esmt_library.max_file_size_mb', 50)"/>
+    <function model="ir.config_parameter" name="set_int" eval="('esmt_library.reservation_hold_days', 3)"/>
+    <function model="ir.config_parameter" name="set_int" eval="('esmt_library.max_extensions', 2)"/>
+
+    <!-- Catégories d'usagers et politique de prêt -->
+    <record id="member_category_student" model="esmt.library.member.category">
+        <field name="name">Étudiant</field>
+        <field name="code">ETU</field>
+        <field name="sequence">10</field>
+        <field name="max_loans">3</field>
+        <field name="loan_duration">14</field>
+        <field name="max_reservations">2</field>
+    </record>
+    <record id="member_category_teacher" model="esmt.library.member.category">
+        <field name="name">Enseignant</field>
+        <field name="code">ENS</field>
+        <field name="sequence">20</field>
+        <field name="max_loans">8</field>
+        <field name="loan_duration">30</field>
+        <field name="max_reservations">5</field>
+    </record>
+    <record id="member_category_researcher" model="esmt.library.member.category">
+        <field name="name">Chercheur</field>
+        <field name="code">CHR</field>
+        <field name="sequence">30</field>
+        <field name="max_loans">10</field>
+        <field name="loan_duration">30</field>
+        <field name="max_reservations">5</field>
+    </record>
+    <record id="member_category_staff" model="esmt.library.member.category">
+        <field name="name">Personnel administratif</field>
+        <field name="code">PER</field>
+        <field name="sequence">40</field>
+        <field name="max_loans">3</field>
+        <field name="loan_duration">14</field>
+        <field name="max_reservations">2</field>
+    </record>
+    <record id="member_category_external" model="esmt.library.member.category">
+        <field name="name">Lecteur externe</field>
+        <field name="code">EXT</field>
+        <field name="sequence">50</field>
+        <field name="max_loans">1</field>
+        <field name="loan_duration">7</field>
+        <field name="max_reservations">1</field>
+        <field name="can_download" eval="False"/>
+    </record>
+
+    <!-- Disciplines -->
+    <record id="discipline_telecom" model="esmt.library.discipline">
+        <field name="name">Télécommunications</field>
+        <field name="code">TEL</field>
+    </record>
+    <record id="discipline_computer_science" model="esmt.library.discipline">
+        <field name="name">Informatique</field>
+        <field name="code">INF</field>
+    </record>
+    <record id="discipline_networks" model="esmt.library.discipline">
+        <field name="name">Réseaux et systèmes</field>
+        <field name="code">RES</field>
+    </record>
+    <record id="discipline_security" model="esmt.library.discipline">
+        <field name="name">Cybersécurité</field>
+        <field name="code">SEC</field>
+    </record>
+    <record id="discipline_management" model="esmt.library.discipline">
+        <field name="name">Management et gestion</field>
+        <field name="code">MGT</field>
+    </record>
+    <record id="discipline_data" model="esmt.library.discipline">
+        <field name="name">Science des données</field>
+        <field name="code">DAT</field>
+    </record>
+
+    <!-- Arborescence des catégories documentaires -->
+    <record id="category_telecom" model="esmt.library.category">
+        <field name="name">Télécommunications</field>
+        <field name="code">TEL</field>
+    </record>
+    <record id="category_telecom_mobile" model="esmt.library.category">
+        <field name="name">Réseaux mobiles</field>
+        <field name="code">TEL-MOB</field>
+        <field name="parent_id" ref="category_telecom"/>
+    </record>
+    <record id="category_telecom_transmission" model="esmt.library.category">
+        <field name="name">Transmission et radio</field>
+        <field name="code">TEL-TRX</field>
+        <field name="parent_id" ref="category_telecom"/>
+    </record>
+    <record id="category_it" model="esmt.library.category">
+        <field name="name">Informatique</field>
+        <field name="code">INF</field>
+    </record>
+    <record id="category_it_dev" model="esmt.library.category">
+        <field name="name">Génie logiciel</field>
+        <field name="code">INF-DEV</field>
+        <field name="parent_id" ref="category_it"/>
+    </record>
+    <record id="category_it_security" model="esmt.library.category">
+        <field name="name">Sécurité des systèmes d'information</field>
+        <field name="code">INF-SEC</field>
+        <field name="parent_id" ref="category_it"/>
+    </record>
+    <record id="category_it_erp" model="esmt.library.category">
+        <field name="name">Systèmes d'information et ERP</field>
+        <field name="code">INF-ERP</field>
+        <field name="parent_id" ref="category_it"/>
+    </record>
+    <record id="category_management" model="esmt.library.category">
+        <field name="name">Management</field>
+        <field name="code">MGT</field>
+    </record>
+</odoo>
