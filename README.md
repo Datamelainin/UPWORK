@@ -7,6 +7,8 @@ reservation queue, access logs and a statistics dashboard.
 Built by **Sid'Ahmed Maalainin** as a project at ESMT Dakar (École Supérieure
 Multinationale des Télécommunications). The user interface is in French.
 
+**Project page:** https://datamelainin.github.io/UPWORK/
+
 **Live demo:** _link added after deployment_
 
 | Account | Login | Password | What you can do |

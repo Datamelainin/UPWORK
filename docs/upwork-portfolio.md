@@ -33,8 +33,17 @@ Odoo · Odoo Development · Python · PostgreSQL · XML · ERP Software · Docke
 
 **Liens à ajouter**
 
+- Page du projet : https://datamelainin.github.io/UPWORK/
 - Démo en ligne : LIEN_DEMO
-- Code : https://github.com/Datamelainin/UPWORK (seulement si le repo est public)
+- Code : https://github.com/Datamelainin/UPWORK
+
+En attendant la démo en ligne, tu peux déjà publier le projet sur Upwork avec
+la page du projet et le code : enlève la phrase « Live demo: ... » de la
+description, puis remets-la quand le serveur sera prêt.
+
+Quand la démo est en ligne, mets aussi son lien dans `docs/index.html`
+(ligne `const DEMO_URL = "";`) : le bouton « Try the live demo » et les comptes
+de démo apparaîtront alors sur la page du projet.
 
 ---
 
