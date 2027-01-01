@@ -15,7 +15,7 @@ Odoo developer – analysis, development, testing and deployment
 
 **Project description**
 
-Custom Odoo 20 module that runs a university digital library. Librarians manage books, theses and courses with 4 access levels and secure PDF viewing. Readers borrow or reserve resources, with licence limits and a waiting queue. Every view and download is logged, and a dashboard shows activity by month and category. Built with Python, XML views, QWeb reports, scheduled jobs and 25 automated tests. Deployed with Docker and HTTPS.
+Custom Odoo 20 module that runs a university digital library. Librarians manage books, theses and courses with 4 access levels and secure PDF viewing. Readers borrow or reserve resources, with licence limits and a waiting queue. Every view and download is logged, and a dashboard shows activity by month and category. Built with Python, XML views, QWeb reports, scheduled jobs and 23 automated tests. Deployed with Docker and HTTPS.
 Live demo: LIEN_DEMO (login: bibliothecaire / bibliothecaire)
 
 **Skills and deliverables**

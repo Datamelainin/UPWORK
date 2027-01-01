@@ -67,7 +67,7 @@ More in [docs/screenshots](docs/screenshots).
 - Business rules in Python constraints, with clear error messages
 - Reporting model with `_auto = False` and an SQL view created in `init()`
 - HTTP controller (`/esmt_library/file/<id>/view|download`) with access check and logging
-- **25 automated tests** (access rules and circulation), all passing on Odoo 20
+- **23 automated tests** (access rules and circulation), all passing on Odoo 20
 
 ## Project structure
 
